@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/flakeyard/atom-workspace/compare/v0.1.5...v0.1.6) (2026-12-02)
+
+
+### Bug Fixes
+
+* support prek hooks when reinstalling with --allow-missing-config ([#53](https://github.com/flakeyard/atom-workspace/issues/53)) ([5953164](https://github.com/flakeyard/atom-workspace/commit/5953164988c5f2b55d01cce5ff49d0aed82a51cb))
+
 ## [0.1.5](https://github.com/flakeyard/atom-workspace/compare/v0.1.4...v0.1.5) (2026-11-19)
 
 
