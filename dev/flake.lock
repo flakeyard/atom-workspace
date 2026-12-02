@@ -132,6 +132,30 @@
         "url": "https://github.com/flakeyard/atom-text"
       }
     },
+    "atom-workflows": {
+      "inputs": {
+        "git-hooks": [
+          "git-hooks"
+        ],
+        "lib-atom": "lib-atom_6"
+      },
+      "locked": {
+        "lastModified": 1795130870,
+        "narHash": "sha256-1s0QD9+TwUqSSbCMY0C9x31Ien0XfjS0SiBSE4a7rY0=",
+        "ref": "v0",
+        "rev": "5eeed2dd0411ebdd186d37bc401712edc5069aa1",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/flakeyard/atom-workflows"
+      },
+      "original": {
+        "ref": "v0",
+        "rev": "5eeed2dd0411ebdd186d37bc401712edc5069aa1",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/flakeyard/atom-workflows"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -303,6 +327,24 @@
         "url": "https://github.com/flakeyard/lib-atom"
       }
     },
+    "lib-atom_6": {
+      "locked": {
+        "lastModified": 1795126139,
+        "narHash": "sha256-LsusrQyGbPm9B8jOxmGY6gIQ3xDFdonL22Sbtvpu+ms=",
+        "ref": "v0",
+        "rev": "99d4af06332a1a4b33f51aa4d2ccf2b3627af46b",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/flakeyard/lib-atom"
+      },
+      "original": {
+        "ref": "v0",
+        "rev": "99d4af06332a1a4b33f51aa4d2ccf2b3627af46b",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/flakeyard/lib-atom"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795963614,
@@ -328,6 +370,7 @@
         "atom-nix": "atom-nix",
         "atom-shell": "atom-shell",
         "atom-text": "atom-text",
+        "atom-workflows": "atom-workflows",
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
         "import-tree": "import-tree",
