@@ -137,13 +137,15 @@ those of the configured stages and sets `core.hooksPath` to the `hooks`
 directory of the git directory that every worktree shares. It refuses to replace
 a `.pre-commit-config.yaml` that is a file. The shell then installs those hooks
 again with `--allow-missing-config`: they run in a checkout only after the shell
-was entered there. In a worktree without the link, a commit skips them with
+was entered there. In a worktree without the link, a commit skips them (with
+`pre-commit`, printing
 
 ```text
 `.pre-commit-config.yaml` config file not found. Skipping `pre-commit`.
 ```
 
-and CI still checks everything. A project that takes the shell should:
+and with `prek`, silently), and CI still checks everything. A project that takes
+the shell should:
 
 - add `.direnv/` and `.pre-commit-config.yaml` to `.gitignore`;
 - commit inside the dev container ([FY-0012][fy-0012]): the hooks run tools by
