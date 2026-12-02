@@ -37,7 +37,8 @@ jobs:
       expect-checks: >-
         ["data-formats","markdown","nix","shell","test-evaluation",
         "test-format","test-generated","test-install","test-next-major",
-        "test-patterns","test-shell","text","treefmt","workflows"]
+        "test-patterns","test-shell","test-tool-configs","text","treefmt",
+        "workflows"]
       # Weekly, the apps that need the network: the links of the Markdown files
       # and the online audits of the workflows.
       apps: ${{ github.event_name == 'schedule' && '["markdown-links","workflows-online"]' || '[]' }}

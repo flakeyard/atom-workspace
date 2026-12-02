@@ -11,7 +11,10 @@ development shell, one set of git hooks and one formatter ([FY-0017][fy-0017],
 - with treefmt-nix, the root of the project found by treefmt, a substitutable
   `checks.treefmt` and, with both, the hook `treefmt`;
 - generated files, such as `CHANGELOG.md`, excluded from every hook and
-  formatter.
+  formatter;
+- optional `checks.workspace-tool-configs`, forbidding committed configuration
+  and ignore files of imported atom tools when `workspace.forbidToolConfigs` is
+  `true` ([FY-0044][fy-0044]).
 
 ## Inputs
 
@@ -69,6 +72,10 @@ From the project's source, which for a git flake holds only tracked files:
   atom-workspace: .pre-commit-config.yaml is committed, and git-hooks.nix
     links its own there; remove it from git and add it to .gitignore.
   ```
+
+- When `workspace.forbidToolConfigs` is `true`, only whether each path exported
+  in `passthru.flakeyard.toolConfigs` on `devShells.flakeyard-*` fragments
+  exists.
 
 `checks.treefmt` formats a copy of `treefmt.projectRoot`, the whole source by
 default.
@@ -182,6 +189,30 @@ Each entry becomes an anchored regular expression in
 `pre-commit.settings.excludes` and globs in `treefmt.settings.excludes`, both at
 normal priority, so the project's own excludes add to them.
 
+## Tool configuration files
+
+The top-level boolean option `workspace.forbidToolConfigs` (default `false`)
+forbids committed configuration and ignore files of imported atom tools so that
+each atom's default configuration applies ([FY-0037][fy-0037],
+[FY-0044][fy-0044]).
+
+```nix
+{
+  workspace.forbidToolConfigs = true;
+}
+```
+
+- When `false`, `checks.workspace-tool-configs` is not defined.
+- When `true`, the atom collects and deduplicates
+  `passthru.flakeyard.toolConfigs` across every `devShells.flakeyard-*`
+  fragment, checks each relative path against the project's tracked files with
+  `builtins.pathExists`, and defines `checks.workspace-tool-configs`:
+  - when none of those paths exists, the check is a constant empty substitutable
+    derivation that does not depend on the project source;
+  - when one or more exist, the check fails at build time &mdash; not evaluation
+    time, so other checks still run &mdash; listing every found path and
+    pointing to inline tool comments for local exceptions.
+
 ## Values it sets
 
 With `lib.mkOverride 900`, so a plain definition of the project replaces them:
@@ -203,8 +234,10 @@ with `lib.mkOverride 99`; a project replaces it with `lib.mkForce`.
 
 ## Outputs
 
-- `flakeModules.default`: the module. It adds the options `workspace.generated`
-  and `perSystem.workspace.shell`, and the values above.
+- `flakeModules.default`: the module. It adds the options `workspace.generated`,
+  `workspace.forbidToolConfigs` and `perSystem.workspace.shell`, the optional
+  check `checks.workspace-tool-configs` when `workspace.forbidToolConfigs` is
+  `true`, and the values above.
 
 Supported systems are `x86_64-linux` and `aarch64-linux`.
 
@@ -220,9 +253,11 @@ The oldest supported revisions are those the tests run with: git-hooks.nix
 
 Releases follow [semantic versioning][versioning] ([FY-0024][fy-0024]). The
 public API is `flakeModules.default` without inputs that the project declares,
-the options `workspace.generated` with its grammar and its entries and
+the options `workspace.generated` with its grammar and its entries,
+`workspace.forbidToolConfigs` (default `false`) with
+`passthru.flakeyard.toolConfigs` and `checks.workspace-tool-configs`, and
 `perSystem.workspace.shell`, the shells it joins and how, the values it sets
-with their priorities, the failures of evaluation, the file it reads, the
+with their priorities, the failures of evaluation, the files it reads, the
 supported systems and the oldest supported upstream revisions.
 
 The last minor release before a major one contains `nix/next-major.nix`; while
@@ -258,6 +293,9 @@ treefmt-nix and the atom as consumers do, with
   with both, and the values it sets;
 - `test-shell`: the fragments, variables, compilers and hooks of the shell, the
   committed `.pre-commit-config.yaml`, and a project's own `devShells.default`;
+- `test-tool-configs`: `workspace.forbidToolConfigs` disabled by default,
+  constant substitutable check when clean, and build-time failure with
+  deduplicated paths when forbidden files exist;
 - `test-generated`: `workspace.generated` extended, replaced and outside its
   grammar;
 - `test-patterns`: the regular expressions, with `builtins.match` and Python's
@@ -316,10 +354,14 @@ not released yet ([FY-0038][fy-0038]).
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0024-versioning-and-support.md
 [fy-0034]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0034-check-every-repository-with-workflow-check.md
+[fy-0037]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0037-atoms-ship-default-configs-that-projects-replace.md
 [fy-0038]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0038-roll-out-the-atoms.md
 [fy-0040]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0040-share-code-through-lib-repositories.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
 [lib-atom]: https://github.com/flakeyard/lib-atom
 [versioning]: https://github.com/flakeyard/.github/blob/main/VERSIONING.md
 [atom-data-formats]: https://github.com/flakeyard/atom-data-formats
