@@ -159,6 +159,20 @@ the root included. Each entry becomes:
 Both lists are set at normal priority, so they are concatenated with the
 project's own excludes.
 
+### Tool configuration files
+
+Amended for [FY-0044][fy-0044]: the top-level boolean option
+`workspace.forbidToolConfigs` (default `false`) enforces [FY-0037][fy-0037]
+without coupling CI to domain atoms. When `false`,
+`checks.workspace-tool-configs` is not defined. When `true`, the atom collects
+and deduplicates `passthru.flakeyard.toolConfigs` across every
+`devShells.flakeyard-*` fragment, tests each relative path against
+`self.outPath` with `builtins.pathExists`, and defines
+`checks.workspace-tool-configs` (wrapped in `warning`): a constant empty
+substitutable derivation with `allowSubstitutes = true` and
+`preferLocalBuild = false` when clean, or a build-time failing derivation
+listing every found path and the inline-comment alternative when any exists.
+
 ### Values and priorities
 
 With `lib.mkOverride 900`, so that a plain definition of the project replaces
@@ -294,9 +308,13 @@ the message restated in the test.
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0022-bootstrap.md
 [fy-0024]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0024-versioning-and-support.md
+[fy-0037]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0037-atoms-ship-default-configs-that-projects-replace.md
 [fy-0038]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0038-roll-out-the-atoms.md
 [fy-0039]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0039-reach-repository-files-in-nix-from-one-root.md
 [fy-0040]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0040-share-code-through-lib-repositories.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md

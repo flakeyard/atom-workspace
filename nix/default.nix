@@ -21,6 +21,7 @@ in
   imports = [
     ./generated.nix
     (import ./shell.nix { inherit warning; })
+    (import ./tool-configs.nix { inherit warning; })
     ./hooks.nix
     ./treefmt.nix
   ];
