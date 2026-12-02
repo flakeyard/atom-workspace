@@ -45,7 +45,7 @@ jobs:
       # The tests against the current upstream revisions (FY-0017, FY-0038).
       override-inputs: >-
         ${{ github.event_name == 'schedule'
-            && '{"nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
+            && '{"nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
                  "git-hooks": "github:cachix/git-hooks.nix/master",
                  "treefmt-nix": "github:numtide/treefmt-nix/main"}'
             || '{}' }}
