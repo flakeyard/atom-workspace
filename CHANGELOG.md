@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/flakeyard/atom-workspace/compare/v0.1.6...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* add workspace.forbidToolConfigs check ([#56](https://github.com/flakeyard/atom-workspace/issues/56)) ([8d01df0](https://github.com/flakeyard/atom-workspace/commit/8d01df05b3e0492a948f572fb8cec67d7ffbb00f))
+
 ## [0.1.6](https://github.com/flakeyard/atom-workspace/compare/v0.1.5...v0.1.6) (2026-12-02)
 
 
