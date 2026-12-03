@@ -38,7 +38,7 @@ jobs:
         ["data-formats","markdown","nix","shell","test-evaluation",
         "test-format","test-generated","test-install","test-next-major",
         "test-patterns","test-shell","test-tool-configs","text","treefmt",
-        "workflows"]
+        "workflows","workspace-tool-configs"]
       # Weekly, the apps that need the network: the links of the Markdown files
       # and the online audits of the workflows.
       apps: ${{ github.event_name == 'schedule' && '["markdown-links","workflows-online"]' || '[]' }}
@@ -50,5 +50,3 @@ jobs:
                  "treefmt-nix": "github:numtide/treefmt-nix/main"}'
             || '{}' }}
       renovate-presets: '["flakeyard/renovate-config"]'
-      # The default configurations of the atoms apply (FY-0037).
-      forbid-tool-configs: true
