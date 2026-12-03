@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/flakeyard/atom-workspace/compare/v0.2.0...v0.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update flake input lib-atom to f6f32a0 ([#62](https://github.com/flakeyard/atom-workspace/issues/62)) ([4de5bee](https://github.com/flakeyard/atom-workspace/commit/4de5beeb212e5ba727f187ca9edcb13d11f73b31))
+
 ## [0.2.0](https://github.com/flakeyard/atom-workspace/compare/v0.1.6...v0.2.0) (2026-12-02)
 
 
